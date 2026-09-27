@@ -1,0 +1,109 @@
+body {
+    margin: 0px;
+    padding: 0px;
+}
+a {
+    text-decoration: none;
+}
+ul {
+    margin: 0px;
+    list-style: none;
+    padding: 0px;
+    overflow: hidden;
+    text-decoration: none;
+}
+li {
+    float: left;
+}
+.line1 {
+    background-color: rgb(122, 184, 28);
+    padding: 10px 15px;
+}
+.line1de a {
+    padding: 10px 15px;
+    color: white; 
+    font-weight: bold;   
+}
+.line1de a:hover{
+    background-color: white;
+    border-radius: 50px;
+    color: rgb(80, 123, 16);
+}
+.content {
+    display: none;
+    position: absolute;
+    padding: 10px 10px;
+    z-index: 1;
+    width: 150px;
+}
+.line2 {
+    background-color: rgb(226, 226, 226);
+    padding: 20px 30px 0px 30px;
+    text-decoration: none;  
+    font-size: 22px;
+    
+}
+.line2 li a {
+    padding: 10px 15px;
+    color: blue;
+}
+.content a {
+    background-color: white;
+    display: block;
+    text-align: left;
+    border:1px solid rgb(212, 212, 212);
+}
+.drop:hover .content {
+    display: block;
+}
+.content a:hover {
+    background-color: rgb(206, 206, 206);  
+}
+.linia3 {
+    background-color: rgb(229, 229, 229);
+    height: 120px;
+}
+.text1 {
+    font-weight: bold;
+ padding-left: 540px;
+ padding-top: 5px;
+ font-size: 24px;
+ color: blue;
+}
+.text2 {
+ padding-left: 500px;
+ padding-top: 0px;
+ font-size: 20px;
+ color: blue;
+}
+.rodo {
+    color: blue;
+    padding: 5px 75px;
+    border-radius: 30px;
+    border: 1px solid blue;
+    margin-right: 350px;
+    margin-top: 2px;
+    float: right;
+    background-color: white;
+}
+.rodo2 {
+    position: absolute;
+    color: blue;
+    padding: 5px 75px;
+    border-radius: 30px;
+    border: 1px solid blue;
+    margin-left: 920px;
+    margin-top: 60px;
+    float: right;
+    background-color: white;
+}
+.rodo:hover {
+    color: white;
+    background-color: blue;
+    border: 1px solid rgb(229, 229, 229)
+}
+.rodo2:hover {
+    color: white;
+    background-color: blue;
+    border: 1px solid rgb(229, 229, 229)
+}
