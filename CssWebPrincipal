@@ -1,0 +1,48 @@
+/*BARRA PRINCIPAL */
+body {
+    padding: 0px;
+    margin: 0px;
+    background-color: rgb(233, 231, 231);
+}
+.BarraPrincipal {
+    position: sticky;
+    top: 0;
+    left: 0;
+    background-color: rgb(33, 33, 33);
+    float: left;
+    width: 100%;
+    padding: 18px 20px;
+}
+
+.BarraPrincipal a {
+    padding: 8px;
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    border-left: 2px solid red;
+    border-right: 2px solid red;
+    color: #ffffff;            
+    transition: color 0.3s;
+}
+.BarraPrincipal a:hover {
+    color: red;
+}
+.BarraPrincipal a:nth-last-child(2){
+    margin-right: 0px;
+    margin-left: 800px;
+}
+.BarraPrincipal a:last-child {
+    margin-right: 0px;
+    margin-left: 50px;
+    box-shadow: 0 10px 12px 0 rgba(132, 131, 131, 0.2);
+
+} 
+/*BARRA PRINCIPAL */
+
+
+
+/*BARRA IZQUIERDA */
+
+
+
+/*BARRA IZQUIERDA */

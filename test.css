@@ -1,0 +1,218 @@
+/* RESETEO BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    font-family: sans-serif;
+}
+
+/* 1. DISPOSICIÓN EN GRID DE TODA LA WEB */
+.ContenedorWeb {
+    display: grid;
+    /* Creamos 2 columnas: la primera mide 250px (lateral) y la segunda el resto de la pantalla */
+    grid-template-columns: 250px 1fr;
+    /* Creamos 2 filas: la primera mide lo que ocupe la barra superior, la segunda el resto */
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+}
+
+/* 2. BARRA PRINCIPAL (SUPERIOR) */
+.BarraPrincipal {
+    grid-column: 1 / -1;    /* Hace que ocupe todo el ancho (desde la col 1 hasta el final) */
+    position: sticky;
+    top: 0;
+    background-color: rgb(33, 33, 33);
+    padding: 18px 20px;
+    z-index: 1000;
+    
+    /* Usamos Flexbox para empujar la lupa y el login a la derecha automáticamente */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Contenedores flex internos para separar los bloques de texto */
+.SeccionIzquierda, .SeccionDerecha {
+    display: flex;
+    gap: 15px; /* Espacio limpio entre los enlaces sin usar margin-left raros */
+}
+
+/* Estilos de los enlaces de la Barra Principal */
+.BarraPrincipal a {
+    padding: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-left: 2px solid red;
+    border-right: 2px solid red;
+    transition: color 0.3s;
+}
+
+.BarraPrincipal a:hover {
+    color: red;
+}
+
+button{
+    margin-top: 5px;
+    width: 15px;
+    height: 15px;
+}
+/* 3. BARRA LATERAL */
+.BarraLateral {
+    grid-column: 1;         /* Se queda fija en la primera columna (los 250px) */
+    background-color: rgb(25, 25, 25);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Alinea sus enlaces hacia abajo en vertical */
+    gap: 20px;
+    height: calc(100vh - 60px); /* Ocupa el alto restante de la pantalla */
+    position: sticky;
+    top: 60px; /* Se queda pegada justo debajo de la barra superior */
+}
+
+.BarraLateral a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s;
+}
+
+.BarraLateral a:hover {
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+/* 4. CONTENIDO PRINCIPAL (OPCIONAL) */
+.Contenido {
+    grid-column: 2;         /* Se coloca automáticamente en la parte derecha */
+    padding: 20px;
+    color: white;
+}
+
+
+
+/* EL CONTENEDOR PADRE */
+.ContenedorJuegos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    width: 100%;
+    padding: 20px;
+}
+/* 5. SECCIÓN DE TARJETAS DE JUEGOS */
+
+/* El contenedor principal se adapta a la derecha */
+.Contenido {
+    grid-column: 2;
+    padding: 10px;
+    overflow-y: auto; /* Permite scroll vertical si hay muchos juegos */
+}
+
+.ContenedorJuegos {
+    display: grid;
+    /* Crea columnas automáticas que ocupan mínimo 220px y se estiran para rellenar el espacio */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* Estructura individual de la tarjeta */
+.TarjetaJuego {
+    display: flex;
+    flex-direction: column;
+    background-color: transparent; /* No tiene fondo, igual que en la foto */
+    cursor: pointer;
+    background-color: rgb(46, 44, 44);
+}
+
+/* Contenedor de la imagen para poder posicionar las etiquetas encima */
+.ImagenContenedor {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10; /* Mantiene la proporción rectangular de las portadas */
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #222;
+}
+
+.ImagenContenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que la imagen se deforme */
+    transition: transform 0.2s ease;
+}
+
+.TarjetaJuego:hover img {
+    transform: scale(1.03); /* Efecto sutil de zoom al pasar el ratón */
+}
+
+/* ETIQUETAS SOBRE LA IMAGEN */
+
+
+.EtiquetaPrecio {
+    right: 1%;
+    position: absolute;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.8rem;
+    padding: 6px 8px;
+}
+
+.EtiquetaPlataforma {
+    position: absolute;
+    bottom: 6px;
+    right: 25%;
+    background-color: #daecf8;
+    color: #333333;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+/* TEXTOS Y DETALLES (Debajo de la imagen) */
+.InfoJuego {
+    padding: 8px 2px;
+}
+
+.TituloJuego {
+    color: #e3e3e3;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Corta el texto con '...' si es muy largo */
+}
+
+.TarjetaJuego:hover .TituloJuego {
+    color: #ff4545; /* El título cambia a color de acción al pasar el ratón */
+}
+
+.TagsJuego {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.Tag {
+    color: #ff4545; /* Color rojo/rosa de los hashtags en la imagen */
+    font-size: 0.75rem;
+}
+
+.DescripcionJuego {
+    color: #999999;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Muestra máximo 2 líneas de descripción */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

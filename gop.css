@@ -1,0 +1,238 @@
+:root {
+    --bg-principal: #18191c;
+    --bg-tarjetas: #232428;
+    --bg-inputs: #2e3035;
+    --color-coral: #fa5c5c;
+    --color-coral-hover: #ff7878;
+    --texto-blanco: #ffffff;
+    --texto-gris: #b9bbbe;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--texto-blanco);
+    margin: 0;
+    padding: 0;
+}
+
+.contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin: 0 0 10px 0;
+}
+
+header h1 span {
+    color: var(--color-coral);
+}
+
+header p {
+    color: var(--texto-gris);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+/* Botón del encabezado */
+.btn-abrir-modal {
+    background-color: var(--color-coral);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-abrir-modal:hover {
+    background-color: var(--color-coral-hover);
+    transform: translateY(-2px);
+}
+
+/* Estilos de la Ventana Modal (Pop-up) */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-contenido {
+    background-color: var(--bg-tarjetas);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    border: 1px solid #3f4248;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--texto-gris);
+    transition: color 0.2s;
+}
+
+.cerrar-modal:hover {
+    color: var(--texto-blanco);
+}
+
+/* Campos de entrada del Formulario */
+.formulario h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--texto-gris);
+    font-size: 0.9rem;
+}
+
+.campo input[type="text"], .campo textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-inputs);
+    border: 1px solid #3f4248;
+    border-radius: 6px;
+    color: white;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+
+.campo input:focus, .campo textarea:focus {
+    outline: 1px solid var(--color-coral);
+}
+
+.campo input[type="file"] {
+    color: var(--texto-gris);
+    font-size: 0.9rem;
+}
+
+.btn-enviar-formulario {
+    width: 100%;
+    background-color: var(--color-coral);
+    color: white;
+    border: none;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.btn-enviar-formulario:hover {
+    background-color: var(--color-coral-hover);
+}
+
+.separador {
+    border: 0;
+    height: 1px;
+    background: #2e3035;
+    margin: 40px 0;
+}
+
+/* Maquetación del Catálogo (CSS Grid responsivo) */
+.grid-juegos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.tarjeta-juego {
+    background-color: var(--bg-tarjetas);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #2e3035;
+}
+
+.tarjeta-juego:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(250, 92, 92, 0.15);
+}
+
+.tarjeta-juego img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.cuerpo-tarjeta {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.titulo-juego {
+    font-size: 1.3rem;
+    margin: 0 0 10px 0;
+}
+
+.descripcion-juego {
+    color: var(--texto-gris);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Botón de descarga de la tarjeta */
+.btn-descargar {
+    display: block;
+    background-color: var(--color-coral);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-descargar:hover {
+    background-color: var(--color-coral-hover);
+}
+
+.sin-juegos {
+    color: var(--texto-gris);
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 40px 0;
+}
