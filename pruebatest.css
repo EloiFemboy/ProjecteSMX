@@ -1,0 +1,358 @@
+/* RESETEO BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212; 
+    font-family: sans-serif;
+}
+
+/* 1. DISPOSICIÓN EN GRID DE TODA LA WEB */
+.ContenedorWeb {
+    display: grid;
+    /* Creamos 2 columnas: la primera mide 250px (lateral) y la segunda el resto de la pantalla */
+    grid-template-columns: 250px 1fr;
+    /* Creamos 2 filas: la primera mide lo que ocupe la barra superior, la segunda el resto */
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+}
+
+/* 2. BARRA PRINCIPAL (SUPERIOR) */
+.BarraPrincipal {
+    grid-column: 1 / -1;    /* Hace que ocupe todo el ancho (desde la col 1 hasta el final) */
+    position: sticky;
+    top: 0;
+    background-color: rgb(33, 33, 33);
+    padding: 18px 20px;
+    z-index: 1000;
+    
+    /* Usamos Flexbox para empujar la lupa y el login a la derecha automáticamente */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* Contenedores flex internos para separar los bloques de texto */
+.SeccionIzquierda, .SeccionDerecha {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.SeccionDerecha {
+    margin-left: auto;
+}
+
+/* Estilos de los enlaces de la Barra Principal */
+.BarraPrincipal a {
+    padding: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-left: 2px solid red;
+    border-right: 2px solid red;
+    transition: color 0.3s;
+}
+
+.BarraPrincipal a:hover {
+    color: red;
+}
+
+/* --- SECCIÓN DE BÚSQUEDA CORREGIDA Y NORMALIZADA --- */
+.search-container {
+    display: flex;
+    align-items: center;
+    margin: 0 15px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 254, 254, 0.112);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 4px 6px 4px 16px;
+    min-width: 280px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-form:focus-within {
+    border-color: rgba(255, 69, 69, 0.9);
+    box-shadow: 0 0 0 2px rgba(255, 69, 69, 0.2);
+}
+
+.search-form input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.95rem;
+    width: 100%;
+    padding: 6px 10px 6px 0;
+}
+
+.search-form input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-form button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #ff4545;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.search-form button:hover {
+    background: #e03232;
+    transform: scale(1.05);
+}
+
+.search-form svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* --------------------------------------------------- */
+
+
+/* 3. BARRA LATERAL */
+.BarraLateral {
+    grid-column: 1;         /* Se queda fija en la primera columna (los 250px) */
+    background-color: rgb(25, 25, 25);
+    padding: 20px;
+    display: flex;
+    flex-direction: column; /* Alinea sus enlaces hacia abajo en vertical */
+    gap: 20px;
+    height: calc(100vh - 60px); /* Ocupa el alto restante de la pantalla */
+    position: sticky;
+    top: 60px; /* Se queda pegada justo debajo de la barra superior */
+}
+
+.BarraLateral a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s;
+}
+
+.BarraLateral a:hover {
+    background-color: rgba(255, 0, 0, 0.1);
+    background-image: linear-gradient(to bottom, rgba(255, 0, 0, 0)10%,rgba(255, 0, 0, 0)10%,rgba(255, 0, 0, 0) 70%,  rgba(255, 0, 0, 0.244) 100%) ;
+}
+
+/* 4. CONTENIDO PRINCIPAL */
+.Contenido {
+    grid-column: 2;
+    padding: 10px;
+    overflow-y: auto; /* Permite scroll vertical si hay muchos juegos */
+}
+
+.ContenedorJuegos {
+    display: grid;
+    /* Crea columnas automáticas que ocupan mínimo 220px y se estiran para rellenar el espacio */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* Estructura individual de la tarjeta */
+.TarjetaJuego {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(46, 44, 44);
+    cursor: pointer;
+    box-shadow: 0 12px 12px 0 rgba(4, 4, 4, 0.2);
+}
+
+/* Contenedor de la imagen para poder posicionar las etiquetas encima */
+.ImagenContenedor {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10; /* Mantiene la proporción rectangular de las portadas */
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #222;
+}
+
+.ImagenContenedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que la imagen se deforme */
+    transition: transform 0.2s ease;
+}
+
+.TarjetaJuego:hover img {
+    transform: scale(1.03); /* Efecto sutil de zoom al pasar el ratón */
+}
+
+/* ETIQUETAS SOBRE LA IMAGEN */
+.EtiquetaPrecio {
+    right: 1%;
+    position: absolute;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 0.8rem;
+    padding: 6px 8px;
+}
+
+.EtiquetaPlataforma {
+    position: absolute;
+    bottom: 6px;
+    right: 25%;
+    background-color: #daecf8;
+    color: #333333;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+/* TEXTOS Y DETALLES (Debajo de la imagen) */
+.InfoJuego {
+    padding: 8px 2px;
+}
+
+.TituloJuego {
+    color: #e3e3e3;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    
+    /* CAMBIOS AQUÍ: Eliminamos el nowrap para permitir que baje automáticamente */
+    white-space: normal;       /* Permite romper líneas en espacios */
+    word-break: break-word;    /* Si es una palabra larguísima sin espacios (como "aaaa..."), la rompe a la fuerza */
+    
+    /* Opcional: si quieres limitar el título a un máximo de 2 líneas antes de poner '...' */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.TarjetaJuego:hover .TituloJuego {
+    color: #ff4545; /* El título cambia a color de acción al pasar el ratón */
+}
+
+.TagsJuego {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.Tag {
+    color: #ff4545; /* Color rojo/rosa de los hashtags en la imagen */
+    font-size: 0.75rem;
+}
+
+.DescripcionJuego {
+    color: #999999;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Muestra máximo 2 líneas de descripción */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* EL BLOQUE LATERAL MÁS LARGO (HOVER FLOTANTE) */
+.CapaHoverVertical {
+    position: absolute;
+    top: -20px;          /* Lo sube un poco para que sea más largo hacia arriba */
+    left: 105%;          /* Lo coloca a la DERECHA de la tarjeta (con un 5% de separación) */
+    width: 260px;        /* Un ancho fijo cómodo para leer el texto */
+    height: calc(100% + 60px); /* Es 60px MÁS LARGO que la tarjeta original */
+    background-color: #1a1a1a;
+    border: 1px solid #333333;
+    border-left: 3px solid #ff4545; /* Línea roja vertical de acento en el lateral */
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); /* Sombra para darle profundidad */
+    padding: 20px;
+    z-index: 2000;       /* Se asegura de quedar por encima de las otras tarjetas del grid */
+    
+    /* ESTADO INICIAL (OCULTO) */
+    opacity: 0;
+    transform: translateX(10px); /* Pequeño desplazamiento lateral al aparecer */
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none; 
+}
+
+/* COMPORTAMIENTO AL HACER HOVER */
+.TarjetaJuego:hover .CapaHoverVertical {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+/* CONTENIDO INTERIOR DEL BLOQUE LARGO */
+.ContenidoHover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between; /* Distribuye los textos arriba y el botón abajo */
+}
+
+.TextoGrandeHover {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 0.5px;
+}
+
+.TextoSecundarioHover {
+    color: #b3b3b3;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-top: 0px;
+}
+
+/* BOTÓN DE DESCARGA */
+.BotonDescarga {
+    background-color: #ff4545;
+    color: white;
+    border: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 14px 0;
+    width: 100%;
+    height: auto; 
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.BotonDescarga:hover {
+    background-color: #e03232;
+}
+
+/* EL PUENTE INVISIBLE PARA EVITAR QUE SE CIERRE EN EL HUECO */
+.CapaHoverVertical::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -15px; 
+    width: 15px;
+    height: 100%;
+    background-color: transparent;
+}
+

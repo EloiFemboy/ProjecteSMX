@@ -3,24 +3,30 @@
 <head>
     <title>Web robada</title>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="test.css">
+    <link rel="stylesheet" href="pruebatest.css?v=1.2">
 </head>
 <body>
-
 <div class="ContenedorWeb">
     <div class="BarraPrincipal">
         <div class="SeccionIzquierda">
-            <a href="#">LOGO Y TAL</a>
-            <a href="#">SUBIR JUEGO</a>
+            <a href="test.html">LOGO Y TAL</a>
+            <a href="/projecta_final/SubirJuego/subirjuego.html">SUBIR JUEGO</a>
         </div>
         <div class="SeccionDerecha">
             
-            <div class="BarraBusqueda">
-            <form action="/action_page.php">
-                <input type="text" placeholder="Search.." name="search">
-                <button type="submit"><i class="fa fa-search"></i>&#128269;</button>
-             </form>
-             </div>
+            <div class="search-container">
+            <form class="search-form" action="#">
+            <input type="text" placeholder="Buscar juegos..." />
+                <button type="submit">
+            <!-- Icono de lupa limpio y normalizado -->
+                <svg xmlns="http://w3.org" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                </button>
+            </form>
+            </div>
+             
             <a href="#">LOG IN / SIGN IN</a>
         </div>
     </div>
@@ -35,13 +41,13 @@
     
      <!-- CONTENIDO PRINCIPAL (Derecha de la barra lateral) -->
     <div class="Contenido">
+
         <div class="ContenedorJuegos">
             
             <!-- TARJETA 1 (Ejemplo con descuento) -->
             <div class="TarjetaJuego">
                 <div class="ImagenContenedor">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7i3YBEGT53uhQvp1IMw2iYbqqC2xu-sLAluh2cOGhhtlgGAVkUC1lEgI&s=10 
-" alt="Murder on Space Station">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7i3YBEGT53uhQvp1IMw2iYbqqC2xu-sLAluh2cOGhhtlgGAVkUC1lEgI&s=10" alt="Foto Juego">
                     <span class="EtiquetaPrecio">$4.49</span>
                     <span class="EtiquetaPlataforma">WEB</span>
 
@@ -52,14 +58,21 @@
                         <span class="Tag">#SexSimulator</span>
                         <span class="Tag">#MenInShorts</span>
                     </div>
-                    <p class="DescripcionJuego">Who wouldnt in zero gravity spaces and dark corridors.</p>
+                    <p class="DescripcionJuego">I love men and so do you. Gay joke y tal pa mis fans mas leales</p>
                 </div>
+                <div class="CapaHoverVertical">
+                    <div class="ContenidoHover">
+                    <h2 class="TextoGrandeHover">Murder on Space Station 52</h2>
+                    <p class="TextoSecundarioHover">¡Ya disponible para descargar! Disfruta de la experiencia completa en tu PC.f wefnwefnewhewfhwe fhhwefhwehfhwefhwehfehfewh fhewfhewhfwhfewhew y tiene mucha accion y tal comomada a tu ejercoto y mata aliens y a tu madre</p>
+                    <button class="BotonDescarga">DESCARGAR</button>
+                    </div>
+                </div> 
             </div>
-
+            
             <!-- TARJETA 2 (Ejemplo Web / Gratis) -->
             <div class="TarjetaJuego">
                 <div class="ImagenContenedor">
-                    <img src="https://picsum.photos" alt="Throrbs">
+                    <img src="https://picsum.photos" alt="Foto Juego">
                      <span class="EtiquetaPrecio">FREE</span>
                     <span class="EtiquetaPlataforma">WEB</span>
                 </div>
@@ -67,9 +80,9 @@
                     <h3 class="TituloJuego">THRORBS</h3>
                     <div class="TagsJuego">
                         <span class="Tag">#Arcade</span>
-                        <span class="Tag">#No-AI</span>
+                        <span class="Tag">#Adventure</span>
                     </div>
-                    <p class="DescripcionJuego">A game about having a little bit, but not too much.</p>
+                    <p class="DescripcionJuego">Texto que en teoria sera con un minimo de 62 letras</p>
                 </div>
                 <div class="CapaHoverVertical">
                     <div class="ContenidoHover">
@@ -87,7 +100,7 @@
     </div>
 
     
-
+<script src="testjava.js"></script>
 
 </body>
 </html>
