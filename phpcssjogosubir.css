@@ -1,0 +1,376 @@
+/* ==========================================
+   1. RESETEO BÁSICO Y ESTILOS GLOBALES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212; 
+    font-family: sans-serif;
+}
+
+/* ==========================================
+   2. DISPOSICIÓN EN GRID DE TODA LA WEB
+   ========================================== */
+.ContenedorWeb {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+}
+
+/* ==========================================
+   3. BARRA PRINCIPAL (SUPERIOR) - FIJA
+   ========================================== */
+.BarraPrincipal {
+    grid-column: 1 / -1;
+    position: sticky;
+    top: 0;
+    background-color: rgb(33, 33, 33);
+    padding: 18px 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.SeccionIzquierda, .SeccionDerecha {
+    display: flex;
+    gap: 15px;
+}
+
+.BarraPrincipal a {
+    padding: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-left: 2px solid red;
+    border-right: 2px solid red;
+    transition: color 0.3s;
+}
+
+.BarraPrincipal a:hover {
+    color: red;
+}
+
+/* ==========================================
+   4. BARRA LATERAL
+   ========================================== */
+.BarraLateral {
+    grid-column: 1;
+    background-color: rgb(25, 25, 25);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: calc(100vh - 60px);
+    position: sticky;
+    top: 60px;
+}
+
+.BarraLateral a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    transition: background 0.3s;
+}
+
+.BarraLateral a:hover {
+    background-color: rgba(255, 0, 0, 0.1);
+    background-image: linear-gradient(to bottom, rgba(255, 0, 0, 0) 10%, rgba(255, 0, 0, 0) 10%, rgba(255, 0, 0, 0) 70%, rgba(255, 0, 0, 0.244) 100%);
+}
+
+/* ==========================================
+   5. CONTENIDO PRINCIPAL (ZONA DE TRABAJO)
+   ========================================== */
+.Contenido {
+    grid-column: 2;
+    padding: 25px;
+    color: white;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   6. NUEVO BLOQUE DE FORMULARIO (DOS COLUMNAS)
+   ========================================== */
+.bloque-formulario-dos-columnas {
+    display: flex;
+    gap: 40px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+.columna-izquierda {
+    flex: 2;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.columna-derecha {
+    flex: 1;
+    max-width: 350px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.campo-grupo {
+    width: 100%;
+}
+
+.label-titulo {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.ContenedorWeb .contador-input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    font-size: 16px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #444;
+    border-radius: 4px;
+    resize: none;
+}
+
+textarea.contador-input {
+    height: 90px;
+}
+
+textarea.contador-input.desc-alta {
+    height: 180px;
+}
+
+.input-archivo {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #252525;
+    color: white;
+    border: 1px dashed #555;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ==========================================
+   7. ZONA DE IMAGEN DE PORTADA (DERECHA)
+   ========================================== */
+.zona-drop-imagen {
+    border: 2px dashed #666;
+    background: #1e1e1e;
+    border-radius: 6px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.zona-drop-imagen:hover {
+    background: #252525;
+    border-color: red;
+}
+
+.input-oculto {
+    display: none;
+}
+
+.label-subir-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: sans-serif;
+    color: #bbb;
+    font-size: 15px;
+}
+
+/* ==========================================
+   8. RECUENTOS E INDICADORES DE TEXTO (.info)
+   ========================================== */
+.info {
+    font-family: sans-serif;
+    font-size: 13px;
+    margin-top: 6px;
+}
+.error { color: #ff4a4a; }
+.exito { color: #2ecc71; }
+
+/* ==========================================
+   9. BOTÓN DE ENVIAR / SUBIR JUEGO
+   ========================================== */
+.btn-subir-juego {
+    display: block;
+    width: 350px;
+    padding: 14px;
+    background-color: red;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-subir-juego:hover {
+    background-color: rgb(200, 0, 0);
+}
+
+.btn-subir-juego:active {
+    transform: scale(0.99); 
+}
+
+/* ==========================================
+   10. BLOQUE DE IMÁGENES ADICIONALES (MINI)
+   ========================================== */
+.zona-drop-imagen-min {
+    flex: 1; 
+    border: 2px dashed #555;
+    background: #1a1a1a;
+    border-radius: 6px;
+    height: 120px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.zona-drop-imagen-min:hover {
+    background: #222;
+    border-color: red;
+}
+
+.label-subir-img-min {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: sans-serif;
+    color: #999;
+    font-size: 13px;
+    padding: 5px;
+}
+
+/* ==========================================
+   11. BOTONES DE OPCIÓN (PRECIO Y PLATAFORMA)
+   ========================================== */
+.grupo-botones-opcion {
+    display: flex;
+    gap: 15px;
+}
+
+.radio-oculto {
+    display: none;
+}
+
+.btn-opcion {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background-color: #252525;
+    color: #bbb;
+    border: 2px solid #444;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.btn-opcion:hover {
+    border-color: #888;
+    color: white;
+}
+
+/* Estilo cuando el botón está seleccionado */
+.radio-oculto:checked + .btn-opcion {
+    background-color: rgba(255, 0, 0, 0.15);
+    border-color: red;
+    color: white;
+}
+
+/* Caja de texto con símbolo € fijo al final */
+.contenedor-precio-euro {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #444;
+    border-radius: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.ContenedorWeb .input-sin-borde {
+    border: none !important;
+    outline: none;
+    flex: 1;
+}
+
+.simbolo-euro {
+    padding: 0 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #121212;
+    background-color: #e0e0e0;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================
+   12. TAGS SELECCIONABLES
+   ========================================== */
+.grupo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-tag {
+    padding: 8px 16px;
+    background-color: #252525;
+    color: #bbb;
+    border: 2px solid #444;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.btn-tag:hover {
+    border-color: #888;
+    color: white;
+}
+
+.radio-oculto:checked + .btn-tag {
+    background-color: rgba(255, 0, 0, 0.15);
+    border-color: red;
+    color: white;
+}
+
+/* Cuando ya hay 2 elegidos, los demás se ven apagados */
+.btn-tag.bloqueado {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
