@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.barra-top {
+    background-color: rgb(33, 33, 33);
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.barra-top a {
+    padding: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    border-left: 2px solid red;
+    border-right: 2px solid red;
+    transition: color 0.3s;
+}
+
+.barra-top a:hover {
+    color: red;
+}
+
+.contenedor-auth {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.caja-auth {
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-top: 3px solid #ff4545;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.pestanas {
+    display: flex;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #333;
+}
+
+.pestana-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.pestana-btn:hover {
+    color: #cccccc;
+}
+
+.pestana-btn.activa {
+    color: #ffffff;
+    border-bottom-color: #ff4545;
+}
+
+.formulario-auth {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-auth.activo {
+    display: flex;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    color: #cccccc;
+}
+
+.campo input {
+    background-color: #121212;
+    border: 1px solid #383838;
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.campo input:focus {
+    border-color: #ff4545;
+}
+
+.btn-enviar {
+    background-color: #ff4545;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: #e03232;
+}
+
+.alerta {
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.alerta.error {
+    background-color: rgba(255, 69, 69, 0.15);
+    border: 1px solid #ff4545;
+    color: #ff8080;
+}
+
+.alerta.exito {
+    background-color: rgba(46, 204, 113, 0.15);
+    border: 1px solid #2ecc71;
+    color: #2ecc71;
+}
